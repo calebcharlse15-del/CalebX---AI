@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1d">
+<title>CalebX AI — Imagine it. Create it.</title>
+<style>
+:root{--bg:#080d1d;--panel:#111a30;--panel2:#17233e;--text:#f4f7ff;--muted:#9eacc8;--blue:#4f8cff;--purple:#9b6cff;--line:#263653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#20245a 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(18px,calc((100% - 1050px)/2));border-bottom:1px solid #263653;background:#080d1dcc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:3}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand span{color:#8c9cff}.pill{font-size:12px;border:1px solid #35517e;color:#b9ccff;padding:6px 10px;border-radius:30px}
+main{max-width:1050px;margin:auto;padding:34px 18px 70px}.hero{text-align:center;padding:28px 0 30px}.eyebrow{color:#9caeff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+h1{font-size:clamp(35px,8vw,62px);line-height:1.04;letter-spacing:-2px;margin:12px 0;background:linear-gradient(90deg,#fff,#9cb8ff,#c2a4ff);background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:570px;margin:0 auto;line-height:1.6}
+.workspace{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:25px}.card{background:linear-gradient(160deg,#151f39,#0e172b);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 45px #0003}
+h2{font-size:18px;margin:0 0 15px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.mode{background:#0b1428;border:1px solid var(--line);border-radius:12px;padding:12px 5px;color:#c8d4ee;font-weight:700;font-size:12px;cursor:pointer}.mode.active{border-color:#7197ff;background:#1b2b50;color:white;box-shadow:inset 0 0 0 1px #7197ff}
+label{display:block;color:#cbd6eb;font-size:13px;font-weight:700;margin:15px 0 8px}textarea,select{width:100%;background:#091326;color:white;border:1px solid #30415f;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:125px;resize:vertical}textarea:focus,select:focus{border-color:#7d9cff}
+.upload{border:1px dashed #526991;border-radius:14px;padding:18px;text-align:center;background:#0b1529;color:var(--muted);cursor:pointer}.upload strong{display:block;color:#e6edff;margin-bottom:5px}.upload img{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.generate{width:100%;margin-top:19px;border:0;border-radius:13px;padding:15px;background:linear-gradient(90deg,var(--blue),var(--purple));color:white;font-size:15px;font-weight:850;cursor:pointer}.note{font-size:11px;color:#8494b4;text-align:center;line-height:1.5;margin:12px 4px 0}
+.preview{min-height:310px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#0b1428,#151d3a);border:1px solid #2b3d60;border-radius:16px;padding:20px}.preview .symbol{font-size:48px;margin-bottom:12px}.preview p{color:var(--muted);line-height:1.55;max-width:270px}.status{margin-top:14px;padding:12px;border-radius:12px;background:#18294a;border:1px solid #344f7d;color:#d8e4ff;font-size:13px;line-height:1.5;display:none}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{background:#101a30;border:1px solid var(--line);border-radius:14px;padding:15px}.feature b{display:block;margin-bottom:6px}.feature span{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#7484a3;font-size:12px;padding:25px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.preview{min-height:220px}.features{grid-template-columns:1fr}.hero{padding-top:18px}header{padding:15px 18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Caleb<span>X</span> AI</div><div class="pill">EARLY PREVIEW</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Your personal AI video studio</div><h1>Imagine it.<br> Create it.</h1><p class="sub">Turn ideas, images and existing clips into your next video. Your creative studio starts here.</p></section>
+<section class="workspace">
+<div class="card">
+<h2>✦ Create a video</h2>
+<div class="modes">
+<button class="mode active" data-mode="text">✍️ Text to video</button>
+<button class="mode" data-mode="image">🖼️ Image to video</button>
+<button class="mode" data-mode="video">🎞️ Video to video</button>
+</div>
+<label for="prompt">Describe the video you want</label>
+<textarea id="prompt" placeholder="Example: A cinematic shot of a singer performing on a blue-lit concert stage, cheering crowd, dramatic lights..."></textarea>
+<div id="uploadWrap" style="display:none">
+<label id="uploadLabel">Upload an image</label>
+<label class="upload" for="media"><strong>＋ Choose a file</strong><span id="uploadHint">Select an image from your phone</span><img id="filePreview" style="display:none" alt="Selected upload preview"></label>
+<input id="media" type="file" accept="image/*" hidden>
+</div>
+<div class="settings">
+<div><label for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 — Landscape</option><option>9:16 — Portrait</option><option>1:1 — Square</option></select></div>
+<div><label for="duration">Clip length</label><select id="duration"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div>
+</div>
+<button class="generate" id="generate">✨ Generate video</button>
+<p class="note">Video generation is handled securely through Agnes AI. Availability and free quotas depend on your Agnes account.</p>
+<div class="status" id="status" role="status"></div>
+</div>
+<div class="card">
+<h2>Your creation preview</h2>
+<div class="preview" id="videoPreview"><div class="symbol">✧</div><b>Your next video starts with an idea</b><p>Your generated video will appear here when it is ready.</p></div>
+</div>
+</section>
+<section class="features">
+<div class="feature"><b>✍️ Text to video</b><span>Describe a scene and prepare it for AI video generation.</span></div>
+<div class="feature"><b>🖼️ Image to video</b><span>Choose a photo and plan how you want it to move.</span></div>
+<div class="feature"><b>🎞️ Video to video</b><span>Prepare an existing clip for an AI-powered transformation.</span></div>
+</section>
+</main>
+<footer>© 2026 CalebX AI · Built for creators</footer>
+<script>
+let mode='text';
+const modes=document.querySelectorAll('.mode'),wrap=document.getElementById('uploadWrap'),label=document.getElementById('uploadLabel'),hint=document.getElementById('uploadHint'),file=document.getElementById('media'),filePreview=document.getElementById('filePreview'),statusBox=document.getElementById('status'),previewBox=document.getElementById('videoPreview'),generateButton=document.getElementById('generate');
+function showStatus(message){statusBox.textContent=message;statusBox.style.display='block';}
+modes.forEach(btn=>btn.addEventListener('click',()=>{modes.forEach(b=>b.classList.remove('active'));btn.classList.add('active');mode=btn.dataset.mode;wrap.style.display=mode==='text'?'none':'block';label.textContent=mode==='image'?'Upload an image':'Upload a video';hint.textContent=mode==='image'?'Select an image from your phone':'Video-to-video is not enabled in this Agnes integration yet';file.accept=mode==='image'?'image/*':'video/*';file.value='';filePreview.style.display='none';statusBox.style.display='none'}));
+file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;if(mode==='image'){filePreview.src=URL.createObjectURL(f);filePreview.style.display='block'}hint.textContent=f.name+' selected'});
+async function pollVideo(videoId,modelName){for(let attempt=0;attempt<45;attempt++){await new Promise(r=>setTimeout(r,8000));const res=await fetch(`/.netlify/functions/video?video_id=${encodeURIComponent(videoId)}&model_name=${encodeURIComponent(modelName)}`);const data=await res.json();if(!res.ok)throw new Error(data.error||'Could not check video status.');if(data.status==='completed'&&data.url)return data.url;if(data.status==='failed')throw new Error(typeof data.error==='string'?data.error:'Agnes could not generate this video.');showStatus(`Generating your video… ${data.progress!=null?data.progress+'%':'Please wait'}`)}throw new Error('This video is taking longer than expected. Please try again later.')}
+generateButton.addEventListener('click',async()=>{const prompt=document.getElementById('prompt').value.trim();if(!prompt){showStatus('Please describe the video you want first.');return}if(mode!=='text'){showStatus('This first Agnes connection currently supports Text to video only. Image and video uploads will be enabled in a later update.');return}generateButton.disabled=true;generateButton.textContent='Starting…';previewBox.innerHTML='<div class="symbol">✧</div><b>Preparing your video</b><p>Please keep this page open while Agnes processes your request.</p>';try{const res=await fetch('/.netlify/functions/video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,aspect_ratio:document.getElementById('ratio').value.startsWith('9:16')?'9:16':document.getElementById('ratio').value.startsWith('1:1')?'1:1':'16:9',seconds:document.getElementById('duration').value.split(' ')[0]})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Could not start video generation.');if(!data.video_id)throw new Error('Agnes did not return a video ID.');showStatus('Your request was accepted. Waiting for Agnes to finish…');const videoUrl=await pollVideo(data.video_id,data.model);previewBox.innerHTML='';const video=document.createElement('video');video.src=videoUrl;video.controls=true;video.playsInline=true;video.style.width='100%';video.style.maxHeight='420px';video.style.borderRadius='12px';const link=document.createElement('a');link.href=videoUrl;link.target='_blank';link.rel='noopener';link.textContent='Open / download video';link.style.display='inline-block';link.style.marginTop='12px';link.style.color='#b9ccff';previewBox.append(video,link);showStatus('Your video is ready!')}catch(err){showStatus(err.message||'Something went wrong. Please try again.')}finally{generateButton.disabled=false;generateButton.textContent='✨ Generate video'}});
+</script>
+</body></html>
